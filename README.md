@@ -26,14 +26,14 @@ Always call the commands by their full name (`/software-factory:plan`, `/softwar
 ## Install
 
 ```bash
-claude plugin marketplace add <owner>/<this-repo>
+claude plugin marketplace add mohammedashrafdagga/My-Software-Factory
 ```
 
 ```bash
 claude plugin install software-factory@software-factory
 ```
 
-Or inside Claude Code: `/plugin marketplace add <owner>/<this-repo>` then `/plugin install software-factory@software-factory`. For local development: `claude --plugin-dir ./plugins/software-factory`.
+Or inside Claude Code: `/plugin marketplace add mohammedashrafdagga/My-Software-Factory` then `/plugin install software-factory@software-factory`. For local development: `claude --plugin-dir ./plugins/software-factory`.
 
 ## Project layout it expects
 

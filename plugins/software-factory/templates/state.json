@@ -1,0 +1,33 @@
+{
+  "slug": "<slug>",
+  "title": "<one-line title>",
+  "type": "feature",
+  "status": "planned",
+  "branch": "feat/<slug>",
+  "repos": {
+    "backend": {
+      "base_branch": "main",
+      "base_sha": null,
+      "worktree": null,
+      "head_sha": null,
+      "target_branch": null,
+      "pr_url": null
+    }
+  },
+  "plan_version": 1,
+  "revision": 0,
+  "tasks": {
+    "T1": { "repo": "backend", "wave": 1, "status": "pending", "attempts": 0, "commit": null }
+  },
+  "review": {
+    "round": 0,
+    "revision_start_round": 0,
+    "open_findings": { "blocker": 0, "major": 0, "minor": 0 },
+    "security_blockers_open": 0
+  },
+  "checks": {},
+  "lock": null,
+  "history": [
+    { "status": "planned", "at": "<ISO-8601 UTC>", "note": "plan written" }
+  ]
+}

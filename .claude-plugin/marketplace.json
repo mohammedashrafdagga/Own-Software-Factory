@@ -1,0 +1,14 @@
+{
+  "name": "software-factory",
+  "owner": { "name": "Software Factory maintainers" },
+  "metadata": {
+    "description": "Marketplace for the Software Factory Claude Code plugin."
+  },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./plugins/software-factory",
+      "description": "Spec -> plan -> build -> parallel review -> human-approved PR pipeline for full-stack (FastAPI + React) projects."
+    }
+  ]
+}

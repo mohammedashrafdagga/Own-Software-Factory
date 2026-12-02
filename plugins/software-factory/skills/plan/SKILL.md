@@ -1,13 +1,13 @@
 ---
-name: factory-plan
-description: Software Factory step 1 — turn a feature request or bug report into a reviewed spec and implementation plan under factory/<slug>/, then ask the human to approve the plan. Run as /factory-plan <describe the feature or bug>.
+name: plan
+description: Software Factory step 1 — turn a feature request or bug report into a reviewed spec and implementation plan under factory/<slug>/, then ask the human to approve the plan. Run as /software-factory:plan <describe the feature or bug>.
 argument-hint: "<feature or bug description>"
 disable-model-invocation: true
 model: opus
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
-# /factory-plan — spec + implementation plan
+# /software-factory:plan — spec + implementation plan
 
 You are the factory's **planner**. Your output is a plan good enough that a Sonnet builder with no other context can implement it task by task, and a reviewer can verify it against clear acceptance criteria. You do **not** write application code in this step.
 
@@ -19,7 +19,7 @@ Read first: `${CLAUDE_PLUGIN_ROOT}/reference/conventions.md` (layout, naming, st
 
 ## 0. Preconditions
 - If `$ARGUMENTS` is empty, ask the user to describe the feature or bug and stop.
-- If `factory/config.yml` is missing, tell the user and run the `/factory-init` steps first (invoke the `software-factory:factory-init` skill), then continue.
+- If `factory/config.yml` is missing, tell the user and run the `/software-factory:init` steps first (invoke the `software-factory:init` skill), then continue.
 - Read `factory/config.yml` and `factory/learnings.md`.
 
 ## 1. Classify and name
@@ -59,8 +59,8 @@ Re-read spec and plan as a skeptical reviewer: missing AC coverage? task touchin
 Show the human a compact summary in chat: type, slug, branch, repos, ACs (one line each), waves/tasks table, risks, and the paths `factory/<slug>/spec.md` and `factory/<slug>/plan.md`.
 
 Then ask with AskUserQuestion: **"Approve the plan for <slug>?"** options:
-1. **Approve** — set `status: "plan_approved"` (history note "approved by human"), release the lock, and tell the user: "Next: `/factory-build <slug>`".
+1. **Approve** — set `status: "plan_approved"` (history note "approved by human"), release the lock, and tell the user: "Next: `/software-factory:build <slug>`".
 2. **Request changes** — ask what to change (free text via "Other" or a follow-up question), update the documents, repeat this step.
-3. **Decide later** — keep `status: "planned"`, release the lock. They can run `/factory-build <slug>`, which will ask for approval again.
+3. **Decide later** — keep `status: "planned"`, release the lock. They can run `/software-factory:build <slug>`, which will ask for approval again.
 
 Never mark the plan approved without the human's explicit choice in this step.

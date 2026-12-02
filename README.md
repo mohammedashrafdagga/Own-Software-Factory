@@ -3,25 +3,25 @@
 A repeatable pipeline that takes a feature request or bug report and turns it into reviewed, tested pull requests, with a human approving at two gates.
 
 ```
-/factory-plan "<feature or bug>"     Opus     clarifying questions → spec.md + plan.md
+/software-factory:plan "<feature or bug>"   Opus     clarifying questions → spec.md + plan.md
         │  ⛔ human approves the plan
-/factory-build <slug>                Sonnet   git worktrees → parallel builders (per wave)
-        │                                     → lint / typecheck / tests / build
-        │                                     → parallel reviewers: code · security · UX/UI · spec-conformance
-        │                                     → fix → re-review (max N rounds, then escalate to you)
+/software-factory:build <slug>              Sonnet   git worktrees → parallel builders (per wave)
+        │                                            → lint / typecheck / tests / build
+        │                                            → parallel reviewers: code · security · UX/UI · spec-conformance
+        │                                            → fix → re-review (max N rounds, then escalate to you)
         │  ⛔ human approves shipping
-/factory-approve <slug>              you      pick target branch → rebase → push → PR per repo, cross-linked
+/software-factory:approve <slug>            you      pick target branch → rebase → push → PR per repo, cross-linked
 ```
 
 Supporting commands:
 
 | Command | What it does |
 |---|---|
-| `/factory-init` | Detects your repos, stacks and lint/typecheck/test commands; writes `factory/config.yml` |
-| `/factory-status [slug]` | Board of all features in flight, or details for one; `cancel`, `cleanup` |
-| `/factory-revise <slug> <feedback>` | Turns your feedback (or PR review comments, or decisions on findings) into a revision the factory builds |
+| `/software-factory:init` | Detects your repos, stacks and lint/typecheck/test commands; writes `factory/config.yml` |
+| `/software-factory:status [slug]` | Board of all features in flight, or details for one; `cancel`, `cleanup` |
+| `/software-factory:revise <slug> <feedback>` | Turns your feedback (or PR review comments, or decisions on findings) into a revision the factory builds |
 
-Commands also work fully qualified, e.g. `/software-factory:factory-plan`. The short form works when no other command has the same name.
+Always call the commands by their full name (`/software-factory:plan`, `/software-factory:build`, …). The short names (`/plan`, `/init`, `/status`) collide with Claude Code's built-in commands.
 
 ## Install
 
@@ -61,7 +61,7 @@ A monorepo (`repos: { app: { path: . } }`) or more than two repos also works.
 - **Bugs reproduce first.** A bug plan starts with a failing regression test, which must fail before the fix and pass after it.
 - **Deterministic checks before model reviews.** Lint, typecheck, tests and build must be green (compared with a baseline, so pre-existing failures aren't blamed on the feature) before reviewers run.
 - **Four parallel reviewers.** Code, security (FastAPI + React checklist), UX/UI (runs the app and screenshots desktop and mobile with Playwright; only when the frontend changed), and spec-conformance (every AC has code and a test, no scope creep).
-- **Bounded loop.** Blocker and major findings get fixed; after `max_review_rounds` the factory stops and escalates to you. A security blocker always blocks shipping, and only you can accept it, through `/factory-revise`.
+- **Bounded loop.** Blocker and major findings get fixed; after `max_review_rounds` the factory stops and escalates to you. A security blocker always blocks shipping, and only you can accept it, through `/software-factory:revise`.
 - **Concurrency.** Tasks in a wave run in parallel builders (disjoint files, one commit per task). Several features can be in flight at once, each in its own worktrees and branches, protected by a per-feature lock.
 - **Learnings.** After shipping, reusable lessons from review findings are added to `factory/learnings.md`, which future plans and builds read.
 - **Model per role**, configurable in `factory/config.yml` (`models:`): plan and revise use Opus; build and all reviewers use Sonnet.
@@ -72,7 +72,7 @@ A monorepo (`repos: { app: { path: . } }`) or more than two repos also works.
 ```
 plugins/software-factory/
 ├── .claude-plugin/plugin.json
-├── skills/            factory-init · factory-plan · factory-build · factory-revise · factory-approve · factory-status
+├── skills/            init · plan · build · revise · approve · status
 ├── agents/            factory-builder · factory-code-reviewer · factory-security-reviewer · factory-ux-reviewer · factory-conformance-reviewer
 ├── reference/conventions.md    the single source of truth: layout, naming, state machine, locking, findings format
 └── templates/         config.yml · spec.md · plan.md · state.json · pr-body.md · learnings.md

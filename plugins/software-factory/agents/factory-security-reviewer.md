@@ -1,6 +1,6 @@
 ---
 name: factory-security-reviewer
-description: Software Factory application-security reviewer for FastAPI backends and React frontends. Reviews a feature diff for exploitable vulnerabilities. Read-only. Used by /factory-build.
+description: Software Factory application-security reviewer for FastAPI backends and React frontends. Reviews a feature diff for exploitable vulnerabilities. Read-only. Used by /software-factory:build.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

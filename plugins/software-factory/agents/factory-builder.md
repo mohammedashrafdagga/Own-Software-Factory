@@ -1,6 +1,6 @@
 ---
 name: factory-builder
-description: Software Factory builder. Implements exactly one task from a factory plan (or one batch of review fixes) inside a given git worktree, writes tests for the new code, runs the task's checks, and reports back. Used by /factory-build and /factory-revise; not meant for ad-hoc use.
+description: Software Factory builder. Implements exactly one task from a factory plan (or one batch of review fixes) inside a given git worktree, writes tests for the new code, runs the task's checks, and reports back. Used by /software-factory:build and /software-factory:revise; not meant for ad-hoc use.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---

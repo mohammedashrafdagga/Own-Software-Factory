@@ -1,7 +1,7 @@
 {
   "name": "software-factory",
   "version": "0.1.0",
-  "description": "A software factory for coding agents: /factory-plan (Opus) writes a spec and plan, /factory-build (Sonnet) builds in git worktrees with parallel code/security/UX/conformance review loops, and /factory-approve opens the PRs after human approval.",
+  "description": "A software factory for coding agents: /software-factory:plan (Opus) writes a spec and plan, /software-factory:build (Sonnet) builds in git worktrees with parallel code/security/UX/conformance review loops, and /software-factory:approve opens the PRs after human approval.",
   "keywords": ["factory", "workflow", "planning", "code-review", "security", "worktree", "fastapi", "react"],
   "license": "MIT"
 }

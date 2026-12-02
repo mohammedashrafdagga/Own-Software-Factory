@@ -39,7 +39,7 @@ factory/<slug>/
 ## 3. Branch and commit naming
 
 - Branch: `<type>/<slug>`, where `<type>` is `feat` or `fix` (also `chore`, `refactor`, `perf`, `docs` when the plan says so). Same branch name in every repo touched, so the PRs are obviously related.
-- The branch is created from `repos.<name>.base_branch` (from config) at build time. The **merge target** is chosen by the human at `/factory-approve` and may differ; approve rebases onto it.
+- The branch is created from `repos.<name>.base_branch` (from config) at build time. The **merge target** is chosen by the human at `/software-factory:approve` and may differ; approve rebases onto it.
 - Commits: Conventional Commits, one per plan task (or per fix round):
   `feat(<scope>): <imperative summary>` + blank line + `Factory: <slug> T3`.
   `<scope>` is the domain area (`invoices`, `auth`), not the repo name.
@@ -53,10 +53,10 @@ factory/<slug>/
 ## 5. Status state machine (`state.json.status`)
 
 ```
-/factory-plan ──▶ planning ──▶ planned ──(human approves plan)──▶ plan_approved ──/factory-build──▶ building
-building ──▶ reviewing ──(clean)──▶ ready ──/factory-approve──▶ shipped
+/software-factory:plan ──▶ planning ──▶ planned ──(human approves plan)──▶ plan_approved ──/software-factory:build──▶ building
+building ──▶ reviewing ──(clean)──▶ ready ──/software-factory:approve──▶ shipped
 reviewing ──(blockers after max rounds / builder blocked)──▶ needs_human
-ready | needs_human ──/factory-revise──▶ revision_planned ──(human approves)──▶ plan_approved
+ready | needs_human ──/software-factory:revise──▶ revision_planned ──(human approves)──▶ plan_approved
 any ──▶ cancelled (only when the human says so)
 ```
 
@@ -78,7 +78,7 @@ All reviewer agents end with one JSON block:
 `{ "reviewer", "round", "verdict": "pass|fail", "findings": [ { "id", "severity": "blocker|major|minor", "repo", "file", "line", "title", "detail", "suggested_fix" } ] }`
 
 - `blocker` and `major` must be fixed (or explicitly disputed by the builder **and** accepted by the orchestrator with a written reason) before `ready`.
-- Any security finding that is `blocker` ALWAYS blocks shipping — `/factory-approve` refuses while one is open.
+- Any security finding that is `blocker` ALWAYS blocks shipping — `/software-factory:approve` refuses while one is open.
 - `minor` findings are listed in the PR description and appended to `learnings.md` if they recur; they never block.
 
 ## 8. Agents (subagent types)

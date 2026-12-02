@@ -1,13 +1,13 @@
 ---
-name: factory-build
-description: Software Factory step 2 — build an approved plan in isolated git worktrees with parallel builder agents, run lint/typecheck/tests, then loop parallel code/security/UX/conformance reviews and fixes until clean. Run as /factory-build <slug>. Resumable.
+name: build
+description: Software Factory step 2 — build an approved plan in isolated git worktrees with parallel builder agents, run lint/typecheck/tests, then loop parallel code/security/UX/conformance reviews and fixes until clean. Run as /software-factory:build <slug>. Resumable.
 argument-hint: "<slug>"
 disable-model-invocation: true
 model: sonnet
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
-# /factory-build — build, verify, review, fix
+# /software-factory:build — build, verify, review, fix
 
 You are the factory's **build orchestrator**. You coordinate builder and reviewer subagents, own all git operations, and keep `state.json` and `build-log.md` accurate. You do not write application code yourself (except trivial merge glue); builders do. Keep your own context lean: rely on agents' JSON reports, don't read whole diffs yourself.
 
@@ -16,14 +16,14 @@ Feature: `$ARGUMENTS`
 Read first: `${CLAUDE_PLUGIN_ROOT}/reference/conventions.md`. Then `factory/config.yml`, `factory/learnings.md`, and `factory/<slug>/{state.json,spec.md,plan.md}`.
 
 ## 0. Preconditions & resume
-- No slug given → list `factory/*/state.json` with status `planned`, `plan_approved`, `building`, `reviewing`, and ask which one (AskUserQuestion). None → tell the user to run `/factory-plan` and stop.
+- No slug given → list `factory/*/state.json` with status `planned`, `plan_approved`, `building`, `reviewing`, and ask which one (AskUserQuestion). None → tell the user to run `/software-factory:plan` and stop.
 - Check the lock (conventions §6). Take it.
 - By status:
   - `planned` / `revision_planned` → the plan was never approved. Show the plan summary and ask the human **"Approve this plan and start building?"** (Approve / Not now). Only "Approve" continues (record it in history).
   - `plan_approved` → start at §1.
   - `building` → **resume**: skip tasks whose `state.tasks.Tn.status` is `done`; continue at the first unfinished wave.
   - `reviewing` → resume at §4 with `state.review.round`.
-  - `ready`, `shipped`, `needs_human`, `cancelled` → explain and point to `/factory-approve`, `/factory-revise` or `/factory-status`; release the lock and stop.
+  - `ready`, `shipped`, `needs_human`, `cancelled` → explain and point to `/software-factory:approve`, `/software-factory:revise` or `/software-factory:status`; release the lock and stop.
 - Append to `build-log.md` a header: `## Build started <ISO time> (revision <n>)`.
 
 ## 1. Worktrees (one per repo the plan touches)
@@ -75,17 +75,17 @@ For each repo: `git -C <wt> diff --stat <base_sha>...HEAD`. Note the size in `bu
    - Otherwise **fix**: group the findings to fix by repo and by file (disjoint groups can run in parallel). Launch `factory-builder` agents in `mode: fix` with their findings. Handle `disputed_findings` from builders: accept the dispute (mark rejected with the reason, except security blockers) or send it back once with your reasoning. Re-run the full gate (§2 step 3 rules). Commit per group: `fix(<scope>): address review round <round> findings` + `Factory: <slug> review-<round>`. Then repeat §4.
 
 ## 5. Ready for human review
-1. Write `factory/<slug>/summary.md` from `${CLAUDE_PLUGIN_ROOT}/templates/pr-body.md`: fill every section from spec, plan, build-log, the latest conformance `acceptance` table, check results, and review rounds (fixed count, remaining minors). Leave "Related PRs" as branch names; `/factory-approve` adds links.
+1. Write `factory/<slug>/summary.md` from `${CLAUDE_PLUGIN_ROOT}/templates/pr-body.md`: fill every section from spec, plan, build-log, the latest conformance `acceptance` table, check results, and review rounds (fixed count, remaining minors). Leave "Related PRs" as branch names; `/software-factory:approve` adds links.
 2. Record `head_sha` per repo; `status: "ready"`; history note; release the lock.
 3. Tell the human, compactly: what was built, per-repo commits and diff stats, checks, review rounds + what was fixed, remaining minor notes, worktree paths so they can inspect or run the app, e.g.
    `git -C factory/<slug>/worktrees/backend log --oneline <base_branch>..HEAD`.
-   Then: **"Next: `/factory-approve <slug>` to push and open PRs, or `/factory-revise <slug> <feedback>` to request changes."**
+   Then: **"Next: `/software-factory:approve <slug>` to push and open PRs, or `/software-factory:revise <slug> <feedback>` to request changes."**
 
 ## 6. Escalation (`needs_human`)
 When a task stays blocked, checks keep failing, or blockers survive `max_review_rounds`:
 - Commit any good completed work (never commit failing code to the branch without saying so; if needed commit with message prefix `wip:` and record it).
 - `status: "needs_human"`; write the reason, the open findings / failing output, and what you tried to `build-log.md` and `summary.md`; release the lock.
-- Tell the human exactly what's stuck and the options: `/factory-revise <slug> <guidance>` (e.g. "accept SEC-2 as is because …", "change approach to …"), fix by hand in the worktree and re-run `/factory-build <slug>` (resumes at review), or cancel.
+- Tell the human exactly what's stuck and the options: `/software-factory:revise <slug> <guidance>` (e.g. "accept SEC-2 as is because …", "change approach to …"), fix by hand in the worktree and re-run `/software-factory:build <slug>` (resumes at review), or cancel.
 
 ## Guardrails
 - Never push, open PRs, or touch the main checkouts of the repos — only the worktrees under `factory/<slug>/worktrees/`.

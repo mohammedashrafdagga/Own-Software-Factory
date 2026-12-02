@@ -1,6 +1,6 @@
 ---
 name: factory-ux-reviewer
-description: Software Factory UX/UI reviewer for React frontends. Reviews frontend changes in a feature diff for usability, states, accessibility and visual consistency, using screenshots of the running app when possible. Used by /factory-build only when the frontend changed.
+description: Software Factory UX/UI reviewer for React frontends. Reviews frontend changes in a feature diff for usability, states, accessibility and visual consistency, using screenshots of the running app when possible. Used by /software-factory:build only when the frontend changed.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

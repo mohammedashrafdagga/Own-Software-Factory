@@ -1,11 +1,11 @@
 ---
-name: factory-init
-description: Set up the Software Factory in the current project — detects the backend/frontend repos, their stacks and lint/typecheck/test commands, and writes factory/config.yml and factory/learnings.md. Use when the user runs /factory-init or when another factory skill finds no factory/config.yml.
+name: init
+description: Set up the Software Factory in the current project — detects the backend/frontend repos, their stacks and lint/typecheck/test commands, and writes factory/config.yml and factory/learnings.md. Use when the user runs /software-factory:init or when another factory skill finds no factory/config.yml.
 argument-hint: "[optional notes about the project]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
-# /factory-init — set up the factory in this project
+# /software-factory:init — set up the factory in this project
 
 Read the shared rules first: `${CLAUDE_PLUGIN_ROOT}/reference/conventions.md`.
 
@@ -32,4 +32,4 @@ User notes (may be empty): $ARGUMENTS
    - `factory/learnings.md` from `${CLAUDE_PLUGIN_ROOT}/templates/learnings.md` (only if missing).
    - If the project root **is** a git repo (monorepo), add `factory/` to `.git/info/exclude` so it is never committed (do not edit `.gitignore` without asking). If each sub-repo has its own git, `factory/` is already outside every repo — nothing to do.
 
-6. **Report**: a table per repo (path, stack, package manager, base branch, host + CLI available, lint/typecheck/test commands, tests present?). List anything you could not detect and ask the user to fill it in `factory/config.yml`. End with: "Next: `/factory-plan <describe a feature or bug>`".
+6. **Report**: a table per repo (path, stack, package manager, base branch, host + CLI available, lint/typecheck/test commands, tests present?). List anything you could not detect and ask the user to fill it in `factory/config.yml`. End with: "Next: `/software-factory:plan <describe a feature or bug>`".

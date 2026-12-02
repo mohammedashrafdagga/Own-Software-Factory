@@ -1,6 +1,6 @@
 ---
 name: factory-code-reviewer
-description: Software Factory code reviewer. Reviews a feature branch diff for correctness bugs, maintainability, test quality and consistency with the codebase. Read-only. Used by /factory-build.
+description: Software Factory code reviewer. Reviews a feature branch diff for correctness bugs, maintainability, test quality and consistency with the codebase. Read-only. Used by /software-factory:build.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

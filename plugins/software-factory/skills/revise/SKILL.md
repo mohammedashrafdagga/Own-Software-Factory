@@ -1,13 +1,13 @@
 ---
-name: factory-revise
-description: Software Factory feedback loop — turn human feedback on a built feature (or on its open PR, or an escalation) into a revision of the spec/plan with new tasks, get it approved, and hand back to /factory-build. Run as /factory-revise <slug> <feedback>.
+name: revise
+description: Software Factory feedback loop — turn human feedback on a built feature (or on its open PR, or an escalation) into a revision of the spec/plan with new tasks, get it approved, and hand back to /software-factory:build. Run as /software-factory:revise <slug> <feedback>.
 argument-hint: "<slug> <feedback>"
 disable-model-invocation: true
 model: opus
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
-# /factory-revise — feed human feedback back into the factory
+# /software-factory:revise — feed human feedback back into the factory
 
 Input: `$ARGUMENTS` — the first word is the slug, the rest is the feedback. If the slug is missing or unknown, list features with status `ready`, `needs_human` or `shipped` and ask which one; if the feedback is empty, ask for it.
 
@@ -37,13 +37,13 @@ If anything is ambiguous, ask 1–3 clarifying questions (AskUserQuestion). Expl
   ### Tasks
   #### R<n>-T1 — …   (same task format as the main plan: Repo, Depends on, Files, Do, Tests, Verify, Covers, Flags)
   ```
-  Same rules as `/factory-plan`: small tasks, tests for new code included, disjoint files within a wave.
+  Same rules as `/software-factory:plan`: small tasks, tests for new code included, disjoint files within a wave.
 - Update `spec.md` if behaviour changes (new/changed ACs keep their ids; new ones get the next number).
 - `state.json`: add the new tasks as `pending`; `revision: <n>`; `review.revision_start_round = review.round`; `status: "revision_planned"`; history entry.
-- Only finding decisions and no code change needed? Then skip tasks: set `status: "ready"` if no blocking findings remain (else keep `needs_human`), update `summary.md`'s review section, release the lock, tell the user to run `/factory-approve <slug>`. Done.
+- Only finding decisions and no code change needed? Then skip tasks: set `status: "ready"` if no blocking findings remain (else keep `needs_human`), update `summary.md`'s review section, release the lock, tell the user to run `/software-factory:approve <slug>`. Done.
 
 ## 3. Human gate — approve the revision
 Show the revision summary (what changes, tasks, spec changes) and ask: **"Approve revision <n> for <slug>?"** — Approve / Request changes / Decide later.
-- Approve → `status: "plan_approved"`, release lock, tell the user: "Next: `/factory-build <slug>` — it reuses the existing worktrees and branch, builds only the revision tasks, then re-runs the review loop. If the PR is already open, `/factory-approve <slug>` afterwards pushes the new commits to it."
+- Approve → `status: "plan_approved"`, release lock, tell the user: "Next: `/software-factory:build <slug>` — it reuses the existing worktrees and branch, builds only the revision tasks, then re-runs the review loop. If the PR is already open, `/software-factory:approve <slug>` afterwards pushes the new commits to it."
 - Request changes → update and ask again.
 - Decide later → keep `revision_planned`, release the lock.

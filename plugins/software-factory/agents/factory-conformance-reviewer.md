@@ -1,6 +1,6 @@
 ---
 name: factory-conformance-reviewer
-description: Software Factory spec-conformance reviewer. Checks that a feature diff actually implements every acceptance criterion in spec.md, that every plan task is done, that new code has tests, and that nothing out of scope slipped in. Read-only. Used by /factory-build.
+description: Software Factory spec-conformance reviewer. Checks that a feature diff actually implements every acceptance criterion in spec.md, that every plan task is done, that new code has tests, and that nothing out of scope slipped in. Read-only. Used by /software-factory:build.
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

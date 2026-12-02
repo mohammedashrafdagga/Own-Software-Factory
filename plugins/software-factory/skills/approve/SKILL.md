@@ -1,12 +1,12 @@
 ---
-name: factory-approve
-description: Software Factory step 3 (human gate) — after a build is ready, ask which branch to merge into, sync with it, push the feature branch and open one PR per repo with the factory's PR description, cross-linked. Works with GitHub, GitLab, Gitea/Forgejo, Azure DevOps, Bitbucket and others. Run as /factory-approve <slug>.
+name: approve
+description: Software Factory step 3 (human gate) — after a build is ready, ask which branch to merge into, sync with it, push the feature branch and open one PR per repo with the factory's PR description, cross-linked. Works with GitHub, GitLab, Gitea/Forgejo, Azure DevOps, Bitbucket and others. Run as /software-factory:approve <slug>.
 argument-hint: "<slug>"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
-# /factory-approve — human approval, push, open PRs
+# /software-factory:approve — human approval, push, open PRs
 
 The human typing this command is the approval. Still, pushing is outward-facing: confirm the target and the final action with them before anything leaves this machine.
 
@@ -17,8 +17,8 @@ Read first: `${CLAUDE_PLUGIN_ROOT}/reference/conventions.md`. Then `factory/conf
 ## 0. Preconditions
 - No slug → list features with status `ready` (and `needs_human`) and ask which one.
 - Lock check (conventions §6); take the lock.
-- `status` must be `ready`. If it's `needs_human`, show why and ask whether they want to ship anyway (**Ship anyway** / Cancel) — but **refuse** if `state.review.security_blockers_open > 0` and `review.security_blocker_blocks_ship` is true: say a security blocker must be fixed via `/factory-revise` first. Any other status → explain the right command and stop.
-- Each repo worktree must be clean (`git status --porcelain` empty) and at `state.repos.<repo>.head_sha`. If someone edited by hand after the build, say so and ask: re-run `/factory-build <slug>` (re-review) or ship as is.
+- `status` must be `ready`. If it's `needs_human`, show why and ask whether they want to ship anyway (**Ship anyway** / Cancel) — but **refuse** if `state.review.security_blockers_open > 0` and `review.security_blocker_blocks_ship` is true: say a security blocker must be fixed via `/software-factory:revise` first. Any other status → explain the right command and stop.
+- Each repo worktree must be clean (`git status --porcelain` empty) and at `state.repos.<repo>.head_sha`. If someone edited by hand after the build, say so and ask: re-run `/software-factory:build <slug>` (re-review) or ship as is.
 
 ## 1. Show what will ship
 Compact view: title, type, branch, per repo: commits (`git log --oneline <base_sha>..HEAD`), diff stat, checks, review rounds, remaining minor findings. Point to `factory/<slug>/summary.md` (the PR description).
@@ -34,7 +34,7 @@ For each repo:
 1. `git -C <wt> fetch origin <target>`.
 2. If the branch **has never been pushed**: `git -C <wt> rebase origin/<target>`.
    If it **was already pushed** (re-approval after a revision): `git -C <wt> merge --no-edit origin/<target>` — never rewrite pushed history, never force-push.
-3. Conflicts → `git rebase --abort` / `git merge --abort`, leave everything as it was, tell the human which files conflict and suggest `/factory-revise <slug> resolve conflicts with <target>`. Release the lock and stop.
+3. Conflicts → `git rebase --abort` / `git merge --abort`, leave everything as it was, tell the human which files conflict and suggest `/software-factory:revise <slug> resolve conflicts with <target>`. Release the lock and stop.
 4. If anything changed (new base), re-run the full gate (`lint`, `format_check`, `typecheck`, `test`, `build`) in that worktree. Failures → stop and report (same suggestion). Record the new `base_sha` / `head_sha`.
 
 ## 4. Push

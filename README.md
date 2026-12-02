@@ -1,4 +1,4 @@
-# Software Factory — a Claude Code plugin
+# Own Software Factory — a Claude Code plugin
 
 A repeatable pipeline that takes a feature request or bug report and turns it into reviewed, tested pull requests, with a human approving at two gates.
 
@@ -26,14 +26,14 @@ Always call the commands by their full name (`/software-factory:plan`, `/softwar
 ## Install
 
 ```bash
-claude plugin marketplace add mohammedashrafdagga/My-Software-Factory
+claude plugin marketplace add mohammedashrafdagga/Own-Software-Factory
 ```
 
 ```bash
 claude plugin install software-factory@software-factory
 ```
 
-Or inside Claude Code: `/plugin marketplace add mohammedashrafdagga/My-Software-Factory` then `/plugin install software-factory@software-factory`. For local development: `claude --plugin-dir ./plugins/software-factory`.
+Or inside Claude Code: `/plugin marketplace add mohammedashrafdagga/Own-Software-Factory` then `/plugin install software-factory@software-factory`. For local development: `claude --plugin-dir ./plugins/software-factory`.
 
 ## Project layout it expects
 
